@@ -1,3 +1,29 @@
+<button id="copy-button">Copy</button>
+<script>
+  const selectableElements = document.querySelectorAll('.markdown-body');
+  const copyButton = document.querySelector('#copy-button');
+  for (const element of selectableElements) {
+    element.addEventListener('mouseup', (event) => {
+      const selection = window.getSelection();
+      const range = selection.getRangeAt(0);
+      const selectedText = range.toString();
+      if (!element.contains(range.startContainer) || !element.contains(range.endContainer)) {
+        selection.removeAllRanges();
+      } else {
+        copyButton.style.display = 'inline';
+        copyButton.addEventListener('click', () => {
+          navigator.clipboard.writeText(selectedText).then(() => {
+            console.log('Copied to clipboard');
+            copyButton.style.display = 'none';
+          });
+        });
+      }
+    });
+  }
+</script>
+
+
+
 Generate a Tarot reading with three cards from Major and Minor Arcana. Use the following steps:
 
 1. Pick a random number between 1 and 78, and write it on the first line in the following format: Card 1: #[insert random number] - [insert name of the name of the tarot card that corresponds to that number, as listed in the Tarot card number reference]. On a new line, provide a brief explanation of the card's meaning.
