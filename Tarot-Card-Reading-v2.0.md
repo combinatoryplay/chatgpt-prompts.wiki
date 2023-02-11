@@ -1,4 +1,4 @@
-<button id="copy-button">Copy</button>
+<button id="copy-button" style="background-color: lightblue; border: 1px solid blue; border-radius: 5px; color: white; cursor: pointer; display: none; padding: 5px 10px;">Copy</button>
 <script>
   const selectableElements = document.querySelectorAll('.markdown-body');
   const copyButton = document.querySelector('#copy-button');
