@@ -1,20 +1,28 @@
 <style>
 .selectable {
-  -webkit-user-select: text; /* Chrome and other WebKit browsers */
   user-select: text; /* Standard */
 }
 </style>
 
-<div class="selectable">
-lsdjfjlsdajfsdasfdjk;dsfj
+<div id="selectable-area">
+  This is the text you want to display and be selectable.
+dkjsfkf;ds
 
-a;lksdksdfsd
+djfassfdjklasdfj;
 
-;s'kdf'ajdsfj
-sfdj
-as
-fjf
-sfjsfd
-
+dfas
+s
+sfad
 
 </div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).ready(function() {
+  $("#selectable-area").on("mousedown", function(e) {
+    if (e.button == 2) {
+      return false;
+    }
+  });
+});
+</script>
