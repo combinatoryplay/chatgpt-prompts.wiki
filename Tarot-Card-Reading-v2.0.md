@@ -1,42 +1,23 @@
-<div class="copy-button-container">
-  <button id="copy-button">Copy</button>
-</div>
-
-<style>
-  .copy-button-container button {
-    background-color: lightblue;
-    border: 1px solid blue;
-    border-radius: 5px;
-    color: white;
-    cursor: pointer;
-    display: none;
-    padding: 5px 10px;
-  }
-</style>
-
+<button id="copy-button">Copy</button>
 <script>
-  const selectableElements = document.querySelectorAll('.markdown-body');
   const copyButton = document.querySelector('#copy-button');
-  for (const element of selectableElements) {
-    element.addEventListener('mouseup', (event) => {
-      const selection = window.getSelection();
-      const range = selection.getRangeAt(0);
-      const selectedText = range.toString();
-      if (!element.contains(range.startContainer) || !element.contains(range.endContainer)) {
-        selection.removeAllRanges();
-      } else {
-        copyButton.style.display = 'inline';
-        copyButton.addEventListener('click', () => {
-          navigator.clipboard.writeText(selectedText).then(() => {
-            console.log('Copied to clipboard');
-            copyButton.style.display = 'none';
-          });
-        });
+  copyButton.addEventListener('click', () => {
+    const selectableElements = document.querySelectorAll('.markdown-body');
+    let selectedText = '';
+    for (const element of selectableElements) {
+      if (element.innerText.trim().length > 0) {
+        selectedText = element.innerText;
+        break;
       }
-    });
-  }
+    }
+    const textarea = document.createElement('textarea');
+    textarea.value = selectedText;
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand('copy');
+    textarea.remove();
+  });
 </script>
-
 
 
 Generate a Tarot reading with three cards from Major and Minor Arcana. Use the following steps:
